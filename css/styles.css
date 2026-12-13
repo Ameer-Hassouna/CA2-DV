@@ -1,0 +1,394 @@
+/* =========================================================
+   My styles. Loaded after Bootstrap, so anything here overrides Bootstrap.
+   The look is meant to feel like a printed CV: white page, serif headings,
+   thin dividing lines and one accent colour (teal).
+
+   1. Colours and fonts
+   2. Page layout and section headings
+   3. Navbar
+   4. Hero
+   5. Buttons
+   6. Cards, badges and lists
+   7. Education accordion
+   8. Experience tabs
+   9. Contact form
+   10. Hobbies and footer
+   11. Keyboard focus and reduced motion
+   ========================================================= */
+
+
+/* ---------- 1. Colours and fonts ----------
+   One accent colour (teal) for everything you can click, near-black for text.
+   Bootstrap 5.3 reads these variables, so changing them here recolours links,
+   text-primary and the accordion across the site.
+   Every text colour pair passes WCAG AA contrast (4.5:1 or more). */
+:root {
+  --accent: #0f766e;         /* teal: buttons, links, active states (5.5:1 on white) */
+  --accent-dark: #115e59;    /* darker teal: hover states */
+  --accent-soft: #f0fdfa;    /* very light teal: selected backgrounds */
+  --ink: #111827;            /* near-black: headings and the gym card */
+  --muted: #4b5563;          /* grey: secondary text (7.6:1 on white) */
+  --line: #e5e7eb;           /* thin dividing lines and borders */
+  --paper: #f8fafc;          /* very light grey: hero background */
+
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+
+  --bs-primary: #0f766e;
+  --bs-primary-rgb: 15, 118, 110;
+  --bs-primary-text-emphasis: #115e59;
+  --bs-primary-bg-subtle: #f0fdfa;
+  --bs-primary-border-subtle: #99f6e4;
+  --bs-link-color: #0f766e;
+  --bs-link-color-rgb: 15, 118, 110;
+  --bs-link-hover-color: #115e59;
+  --bs-link-hover-color-rgb: 17, 94, 89;
+  --bs-border-color: #e5e7eb;
+  --bs-secondary-color: #4b5563;
+  --bs-body-color: #1f2937;
+  --bs-body-font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --bs-body-font-size: 1.0625rem;
+}
+
+
+/* ---------- 2. Page layout and section headings ---------- */
+/* Anchor links (#about, #projects...) stop below the sticky navbar instead of under it */
+html {
+  scroll-padding-top: 4.5rem;
+}
+
+/* Every section has the same spacing, with a thin line between sections (consistency) */
+.topics {
+  padding: 5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+/* Serif headings give the page a printed-CV feel; the body text stays in a plain sans-serif for easy reading */
+h1, h2, h3, .navbar-brand {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+h4, h5, h6 {
+  font-weight: 700;
+}
+
+.section-rail h2 {
+  font-size: clamp(1.8rem, 1.4rem + 1vw, 2.3rem);
+  margin-bottom: 0.6rem;
+}
+
+/* On large screens the section heading stays in view while you scroll through that section,
+   so you always know where you are (Nielsen: visibility of system status) */
+@media (min-width: 992px) {
+  .section-rail {
+    position: sticky;
+    top: 6rem;
+  }
+}
+
+
+/* ---------- 3. Navbar ---------- */
+#mainNav {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(6px);
+}
+
+.navbar-brand {
+  font-size: 1.35rem;
+}
+
+#mainNav .nav-link {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Scrollspy adds .active to the link for the section on screen: teal with a line under it.
+   #mainNav keeps this to the top menu only (Lab 4 warns about this) */
+#mainNav .nav-link.active {
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+
+/* ---------- 4. Hero ---------- */
+/* Light background: the name in large serif type is the one bold thing on the page (Gestalt focal point) */
+.hero {
+  padding: 5.5rem 0 5rem;
+  background-color: var(--paper);
+}
+
+.hero-name {
+  font-size: clamp(3rem, 1.8rem + 5vw, 5.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+}
+
+.hero .lead {
+  font-size: 1.3rem;
+  max-width: 34rem;
+  color: var(--ink);
+}
+
+.hero p {
+  color: var(--muted);
+}
+
+/* The photo has a solid teal block offset behind it, like a photo pinned onto a page */
+.hero-photo {
+  max-height: 440px;
+  object-fit: cover;
+  border-radius: 6px !important;
+  box-shadow: 14px 14px 0 var(--accent);
+}
+
+
+/* ---------- 5. Buttons ----------
+   All buttons use teal, so everything you can click looks the same (Nielsen: consistency and standards).
+   myScripts.js swaps btn-dark and btn-outline-dark on the project filters,
+   so these rules also show which filter is selected. */
+.btn {
+  font-weight: 600;
+  border-radius: 6px;
+}
+
+.btn-lg {
+  padding: 0.7rem 1.4rem;
+}
+
+.btn-primary,
+.btn-dark {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-color: #ffffff;
+  --bs-btn-hover-bg: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+.btn-outline-dark {
+  --bs-btn-color: var(--ink);
+  --bs-btn-border-color: #9ca3af;
+  --bs-btn-bg: transparent;
+  --bs-btn-hover-bg: var(--accent-soft);
+  --bs-btn-hover-color: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-active-bg: var(--accent-soft);
+  --bs-btn-active-color: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent);
+  --bs-btn-focus-shadow-rgb: 15, 118, 110;
+}
+
+/* The project filter buttons sit in a Bootstrap button group; a small gap stops them looking cramped */
+.btn-group .btn {
+  flex: 0 0 auto; /* on a phone, a button that wraps keeps its own size instead of stretching across */
+  border-radius: 6px !important;
+  margin: 0 0.35rem 0.35rem 0;
+}
+
+
+/* ---------- 6. Cards, badges and lists ---------- */
+/* Flat cards: a thin border and no shadow, like boxes on a printed page */
+.card {
+  border-color: var(--line);
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(30, 27, 75, 0.05);
+}
+
+.card-header {
+  background-color: var(--brand-soft);
+  color: var(--brand-dark);
+  font-weight: 700;
+  border-bottom-color: var(--line);
+}
+
+/* Project cards: the border turns indigo under the mouse, to show which card you're on */
+.project-item .card {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-item .card:hover {
+  border-color: #a5b4fc;
+  box-shadow: 0 12px 28px rgba(67, 56, 202, 0.12);
+}
+
+.project-item .card-title {
+  font-weight: 700;
+}
+
+/* Softer badges: light background with dark text of the same colour.
+   Each year keeps its own colour on every badge (Gestalt similarity) */
+.badge {
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.4em 0.75em;
+}
+
+.badge.text-bg-primary   { background-color: #e0e7ff !important; color: #312e81 !important; }
+.badge.text-bg-success   { background-color: #dcfce7 !important; color: #166534 !important; }
+.badge.text-bg-warning   { background-color: #fef3c7 !important; color: #92400e !important; }
+.badge.text-bg-secondary { background-color: #e5e7eb !important; color: #374151 !important; }
+.badge.text-bg-info      { background-color: #cffafe !important; color: #155e75 !important; }
+
+/* Skill labels: a little bigger than a normal badge so they're easy to read */
+.skill-badge {
+  font-size: 0.88rem;
+  font-weight: 500;
+  background-color: #ffffff !important;
+  border-color: var(--line) !important;
+}
+
+.list-group {
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-border-radius: 14px;
+}
+
+/* Turn the arrow on the "Microsoft Learn badges" button upside down while the list is open.
+   Bootstrap sets aria-expanded="true" on the button when the collapse opens. */
+.bi-chevron-down {
+  display: inline-block; /* rotate only works on block or inline-block elements */
+  transition: transform 0.2s ease;
+}
+
+[aria-expanded="true"] .bi-chevron-down {
+  transform: rotate(180deg);
+}
+
+/* ---------- 7. Education accordion ---------- */
+.accordion {
+  --bs-accordion-border-color: var(--line);
+  --bs-accordion-border-radius: 8px;
+  --bs-accordion-inner-border-radius: 7px;
+  --bs-accordion-active-bg: var(--accent-soft);
+  --bs-accordion-active-color: var(--accent-dark);
+  --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.25);
+}
+
+.accordion-button {
+  font-weight: 600;
+}
+
+
+/* ---------- 8. Experience tabs ---------- */
+/* The job buttons look like a list with a line on the left. The selected job gets a thick teal line
+   and a light teal background, so you can see which one you're reading (visibility of system status) */
+#jobTabs {
+  gap: 0 !important;
+  border-left: 1px solid var(--line);
+}
+
+#jobTabs .nav-link {
+  color: var(--bs-body-color);
+  background: none;
+  border-radius: 0;
+  border-left: 3px solid transparent;
+  margin-left: -2px;
+  padding: 0.85rem 1rem;
+}
+
+#jobTabs .nav-link:hover {
+  border-left-color: #9ca3af;
+}
+
+#jobTabs .nav-link.active {
+  color: var(--accent-dark);
+  background-color: var(--accent-soft);
+  border-left-color: var(--accent);
+}
+
+#jobTabContent {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+}
+
+
+/* ---------- 9. Contact form ---------- */
+#contact .border.rounded-3 {
+  border-color: var(--line) !important;
+  border-radius: 8px !important;
+}
+
+.form-control,
+.form-select {
+  border-color: #9ca3af;
+  border-radius: 6px;
+  padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 0.25rem rgba(15, 118, 110, 0.2);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+/* ---------- 10. Hobbies and footer ---------- */
+/* The gym card stays dark so it stands out as my main hobby (Gestalt focal point) */
+#hobbies .text-bg-dark {
+  background-color: var(--ink) !important;
+  border: 0;
+}
+
+#hobbies .text-bg-dark .card-title {
+  color: #ffffff;
+}
+
+/* Light footer with the same pale background as the hero, so the page starts and ends the same way.
+   The thin line on top separates it from the last section */
+.site-footer {
+  background-color: var(--paper);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.site-footer-name {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 500;          /* 500 is one of the Fraunces weights loaded in the <head> */
+  color: var(--ink);
+}
+
+.site-footer a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+
+/* ---------- 11. Keyboard focus and reduced motion ---------- */
+/* The skip link sends focus to <main>; no need for a box around the whole page when that happens */
+#main:focus {
+  outline: none;
+}
+
+/* Plain links get a clear outline when you Tab to them (accessibility) */
+a:not(.btn):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* People who turn off animations in their system settings don't get the hover and arrow animations */
+@media (prefers-reduced-motion: reduce) {
+  .project-item .card,
+  .bi-chevron-down {
+    transition: none;
+  }
+}

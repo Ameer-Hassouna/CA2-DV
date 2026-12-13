@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ameer Hassouna | Portfolio</title>
+  <!-- Short summary of the page that search engines show under the title -->
+  <meta name="description" content="Ameer Hassouna, final-year Computer Science (AI and Machine Learning) student at TU Dublin. Projects, education, experience and contact details.">
+
+  <!-- Google Font: Plus Jakarta Sans, used for all the text (set in styles.css).
+       preconnect starts the connection early so the font arrives sooner -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap CSS first, then Bootstrap Icons, then my styles.css last,
+       so my rules can override Bootstrap's (Lab 1) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+
+  <!-- Bootstrap's JS bundle, then mine. defer = run after the HTML has loaded -->
+  <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script defer src="js/myScripts.js"></script>
+</head>
+<body>
+
+  <!-- Skip link: hidden until a keyboard user presses Tab, then lets them jump past the menu
+       straight to the content (accessibility, Modern Web UX lecture) -->
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 p-2 bg-white border rounded z-3" href="#main">Skip to main content</a>
+
+  <!-- NAVIGATION -->
+  <!-- Responsive navbar (Lab 1). sticky-top keeps it on screen while scrolling.
+       id="mainNav" is what Scrollspy watches to highlight the current section (Lab 4) -->
+  <nav id="mainNav" class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Ameer Hassouna</a>
+      <!-- Menu button: only appears on small screens. It opens and closes #mainMenu below -->
+      <button class="navbar-toggler" type="button"
+              data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false"
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- The links. Below 992px they fold into the menu button.
+           Each href matches a section id further down the page -->
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content. tabindex="-1" lets the skip link move keyboard focus here -->
+  <main id="main" tabindex="-1">
+
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container">
+        <!-- Bootstrap grid: two columns on large screens, stacked on phones (Lab 1 step 4) -->
+        <div class="row align-items-center g-4">
+
+          <!-- Left column: name, discipline and buttons -->
+          <div class="col-lg-6">
+            <h1 class="display-3 fw-bold">Ameer Hassouna</h1>
+            <p class="lead">
+              Final year Computer Science student at TU Dublin, specialising in AI and machine learning.
+            </p>
+            <p>My final year project uses machine learning to detect phishing websites.</p>
+            <!-- One filled button and one outline button, so "Contact me" is clearly the main action
+                 (UI Design Patterns: clear primary actions; Gestalt focal point) -->
+            <div class="d-flex gap-3 flex-wrap">
+              <!-- Opens the contact modal near the bottom of this file (the brief asks for this) -->
+              <button type="button" class="btn btn-primary btn-lg"
+                      data-bs-toggle="modal" data-bs-target="#contactModal">
+                Contact me
+              </button>
+              <a class="btn btn-outline-dark btn-lg" href="#projects">See my projects</a>
+            </div>
+          </div>
+
+          <!-- Right column: my photo. img-fluid stops it being wider than its column, alt text is read by screen readers -->
+          <div class="col-lg-6 text-center">
+            <img src="images/ameer.jpeg" class="img-fluid rounded-4 hero-photo" alt="Photo of Ameer">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME  -->
+    <section id="about" class="topics">
+      <div class="container">
+        <h2 class="mb-4">About me</h2>
+        <!-- Two columns (Lab 4 About Us): text on the left, quick facts on the right. They stack on a phone -->
+        <div class="row g-4">
+
+          <!-- Left column: short paragraphs so the text is easy to scan (Usability lecture) -->
+          <div class="col-lg-7">
+            <p class="lead">
+              I'm a final-year Computer Science student at TU Dublin, on the AI and machine learning stream.
+            </p>
+            <p>
+              This year I've trained deep neural networks and built a CNN that sorts photos of watches by type.
+              My final year project detects phishing websites and explains why it made each prediction.
+            </p>
+            <p>
+              I also work part-time as a sales consultant at Timberland, so I'm used to dealing with customers
+              and fitting work around college.
+            </p>
+            <p>After I graduate I want to work in machine learning or IT Sales.</p>
+          </div>
+
+          <!-- Right column: quick facts in a Bootstrap card with a list group.
+               Related facts sit together in one box (Gestalt proximity) -->
+          <div class="col-lg-5">
+            <div class="card">
+              <div class="card-header">Quick facts</div>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">Course</span>
+                  BSc Computer Science with AI and Machine Learning
+                </li>
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">University</span>
+                  Technological University Dublin
+                </li>
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">Year</span>
+                  Final year, graduating 2027
+                </li>
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">Based in</span>
+                  Dublin, Ireland
+                </li>
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">Working</span>
+                  Sales Consultant, Timberland
+                </li>
+                <li class="list-group-item">
+                  <span class="d-block small text-body-secondary">Languages</span>
+                  Arabic (native), English (fluent)
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION  -->
+    <section id="education" class="topics">
+      <div class="container">
+        <h2 class="mb-4">Education</h2>
+
+        <!-- Degree summary and GPA -->
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h3 class="h4 mb-1">BSc in Computer Science with AI and Machine Learning</h3>
+            <p class="mb-0 text-body-secondary">Technological University Dublin, 2023 to 2027</p>
+          </div>
+          <p class="mb-0">
+            <span class="text-body-secondary">Current GPA</span>
+            <span class="fs-4 fw-bold ms-1">3.13</span>
+          </p>
+        </div>
+
+        <!-- Bootstrap accordion, one item per year (Lab 2 step 6). Only one year is open at a time,
+             so the page isn't a wall of modules (progressive disclosure).
+             Each button's data-bs-target matches the id of the part it opens -->
+        <div class="accordion" id="educationAccordion">
+
+          <!-- Final year: open when the page loads ("collapse show") -->
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#yearFour"
+                      aria-expanded="true" aria-controls="yearFour">
+                Final year (2026 to 2027)
+              </button>
+            </h3>
+            <div id="yearFour" class="accordion-collapse collapse show" data-bs-parent="#educationAccordion">
+              <div class="accordion-body">
+                <!-- table-hover highlights the row under the mouse (Lab 4). The caption describes the table for screen readers -->
+                <table class="table table-hover mb-0">
+                  <caption>Final year modules. Grades are added when results come out.</caption>
+                  <thead>
+                    <tr><th>Module</th><th>Grade</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Final Year Project (phishing website detection)</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                    <tr><td>Deep Learning and MLOps</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                    <tr><td>Data Visualisation</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                    <tr><td>Natural Language Processing</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                    <tr><td>Enterprise Performance Architecture</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                    <tr><td>Ethics and IT/Data Governance</td><td><span class="badge text-bg-light border">In progress</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year 3 -->
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#yearThree"
+                      aria-expanded="false" aria-controls="yearThree">
+                Year 3 (2025 to 2026)
+              </button>
+            </h3>
+            <div id="yearThree" class="accordion-collapse collapse" data-bs-parent="#educationAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover mb-0">
+                  <caption>Year 3 modules and grades</caption>
+                  <thead>
+                    <tr><th>Module</th><th>Grade</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>AI: Theory to Practice</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>AWS Academy Cloud Foundations</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Digital Transformation</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Operating Systems</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Big Data Technologies</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Server-side Web Development</td><td><span class="badge text-bg-primary">C+</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year 2 -->
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#yearTwo"
+                      aria-expanded="false" aria-controls="yearTwo">
+                Year 2 (2024 to 2025)
+              </button>
+            </h3>
+            <div id="yearTwo" class="accordion-collapse collapse" data-bs-parent="#educationAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover mb-0">
+                  <caption>Year 2 modules and grades</caption>
+                  <thead>
+                    <tr><th>Module</th><th>Grade</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Software Development 3</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Software Development 4</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Project</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Management Science</td><td><span class="badge text-bg-primary">A</span></td></tr>
+                    <tr><td>Discrete Mathematics 2</td><td><span class="badge text-bg-primary">A</span></td></tr>
+                    <tr><td>Advanced Database Technologies</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Database Administration and Analysis</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Software Quality Assurance and Testing</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Network Fundamentals</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Routing and Switching Essentials</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Information Security</td><td><span class="badge text-bg-primary">C+</span></td></tr>
+                    <tr><td>Client-side Web Development</td><td><span class="badge text-bg-primary">C+</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Year 1 -->
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#yearOne"
+                      aria-expanded="false" aria-controls="yearOne">
+                Year 1 (2023 to 2024)
+              </button>
+            </h3>
+            <div id="yearOne" class="accordion-collapse collapse" data-bs-parent="#educationAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover mb-0">
+                  <caption>Year 1 modules and grades</caption>
+                  <thead>
+                    <tr><th>Module</th><th>Grade</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Software Development 1</td><td><span class="badge text-bg-primary">C</span></td></tr>
+                    <tr><td>Software Development 2</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Discrete Mathematics 1</td><td><span class="badge text-bg-primary">A</span></td></tr>
+                    <tr><td>Statistics</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Computer Architecture</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Social Media Communications</td><td><span class="badge text-bg-primary">B+</span></td></tr>
+                    <tr><td>Systems Analysis</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Database Fundamentals</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Visual Design and User Experience</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Business and Information Systems</td><td><span class="badge text-bg-primary">B</span></td></tr>
+                    <tr><td>Operating Systems Fundamentals</td><td><span class="badge text-bg-primary">B-</span></td></tr>
+                    <tr><td>Critical Skills Development</td><td><span class="badge text-bg-primary">C</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Before TU Dublin -->
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button"
+                      data-bs-toggle="collapse" data-bs-target="#beforeTud"
+                      aria-expanded="false" aria-controls="beforeTud">
+                Before TU Dublin
+              </button>
+            </h3>
+            <div id="beforeTud" class="accordion-collapse collapse" data-bs-parent="#educationAccordion">
+              <div class="accordion-body">
+                <table class="table table-hover mb-0">
+                  <caption>Earlier qualifications</caption>
+                  <thead>
+                    <tr><th>Qualification</th><th>Where</th><th>When</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>International Foundation Year, Engineering and Technology</td><td>Dublin International Foundation College</td><td>2023</td></tr>
+                    <tr><td>A-Levels</td><td>British International School, Palestine</td><td>2020 to 2022</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!--  PROJECTS  -->
+    <section id="projects" class="topics">
+      <div class="container">
+        <h2 class="mb-2">Projects</h2>
+        <p class="text-body-secondary mb-4">Filter by year or search for a tool, then open a project to read more.</p>
+
+        <!-- Filter buttons and search box. The filtering is my own JavaScript in myScripts.js (Lab 2 step 3), not Bootstrap -->
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-3">
+          <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by year">
+            <button type="button" class="btn btn-dark active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="btn btn-outline-dark" data-filter="final" aria-pressed="false">Final year</button>
+            <button type="button" class="btn btn-outline-dark" data-filter="year3" aria-pressed="false">Year 3</button>
+            <button type="button" class="btn btn-outline-dark" data-filter="year2" aria-pressed="false">Year 2</button>
+            <button type="button" class="btn btn-outline-dark" data-filter="other" aria-pressed="false">Other</button>
+          </div>
+          <div>
+            <label class="form-label" for="projectSearch">Search projects</label>
+            <input class="form-control" id="projectSearch" type="search" placeholder="Try Python or Tableau">
+          </div>
+        </div>
+
+        <!-- "Showing X of 12 projects", written by myScripts.js. aria-live makes screen readers
+             announce it when it changes (visibility of system status) -->
+        <p id="resultCount" class="text-body-secondary" role="status" aria-live="polite"></p>
+
+        <!-- Project cards.
+             data-category is used by the filter buttons, data-search by the search box.
+             Each "View details" button keeps its project's text in data-title, data-year,
+             data-description and data-tools. myScripts.js copies them into the modal (Lab 2 step 4).
+             Badge colours: blue final year, green Year 3, yellow Year 2, grey other (Gestalt similarity) -->
+        <div class="row g-4" id="projectGrid">
+
+          <!-- Phishing website detection -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="phishing website detection python pandas scikit-learn xgboost shap final year machine learning security fyp">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">Phishing website detection</h3>
+                <p class="card-text">My final year project. A model that predicts whether a website is safe or a phishing site, and shows why.</p>
+                <p class="small text-body-secondary">Python, pandas, scikit-learn, XGBoost, SHAP</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Phishing website detection"
+                        data-year="Final year project, in progress"
+                        data-description="I'm comparing logistic regression, a decision tree, random forest, gradient boosting, XGBoost and a small neural network on the Phishing Websites Dataset from Mendeley Data. SHAP shows which features pushed each prediction towards phishing. I also test the models on a second dataset to check they still work on data they weren't trained on."
+                        data-tools="Python, pandas, scikit-learn, XGBoost, SHAP">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Watch type image classifier -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="watch type image classifier python cnn jupyter final year deep learning images computer vision">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">Watch type image classifier</h3>
+                <p class="card-text">A convolutional neural network (CNN) that sorts photos of watches by type, trained on images I collected myself.</p>
+                <p class="small text-body-secondary">Python, CNN, Jupyter</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Watch type image classifier"
+                        data-year="Final year, Deep Learning and MLOps"
+                        data-description="I gathered and labelled my own image dataset of watches, then built and tuned a CNN in a Jupyter notebook. I explained the notebook step by step in a one-to-one interview with my lecturer."
+                        data-tools="Python, CNN, Jupyter">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Deep neural network on noisy data -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="deep neural network on noisy data python scikit-learn neural networks jupyter final year deep learning">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">Deep neural network on noisy data</h3>
+                <p class="card-text">Building the best deep network I could for a five-class problem with 200,000 rows and a lot of label noise.</p>
+                <p class="small text-body-secondary">Python, scikit-learn, neural networks, Jupyter</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Deep neural network on noisy data"
+                        data-year="Final year, Deep Learning and MLOps"
+                        data-description="The dataset was generated with scikit-learn's make_classification using settings assigned to me: 92 features (23 of them redundant), five classes and 46% of labels assigned at random. The task was to build the strongest network I could and justify each design choice."
+                        data-tools="Python, scikit-learn, neural networks, Jupyter">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Irish rental market dashboard -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="irish rental market dashboard tableau data visualisation final year dashboard rent housing">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">Irish rental market dashboard</h3>
+                <p class="card-text">An interactive Tableau dashboard about rents across Ireland.</p>
+                <p class="small text-body-secondary">Tableau, data visualisation</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Irish rental market dashboard"
+                        data-year="Final year, Data Visualisation"
+                        data-description="For my first Data Visualisation assignment I chose the Irish rental market and built an interactive dashboard in Tableau to explore it."
+                        data-tools="Tableau, data visualisation">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI risk briefing with the NIST framework -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="ai risk briefing with the nist framework nist ai rmf powerpoint final year ethics governance ai risk group">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">AI risk briefing with the NIST framework</h3>
+                <p class="card-text">A group briefing on the risks of using a model to predict which students might drop out of college.</p>
+                <p class="small text-body-secondary">NIST AI RMF, PowerPoint</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="AI risk briefing with the NIST framework"
+                        data-year="Final year, Ethics and IT/Data Governance (group work)"
+                        data-description="My group used the NIST AI Risk Management Framework to assess a college using machine learning to flag students at risk of dropping out. We presented what we found as a six-slide briefing."
+                        data-tools="NIST AI RMF, PowerPoint">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- This portfolio website -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="final"
+               data-search="this portfolio website html css javascript bootstrap 5 final year web ux">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-primary align-self-start mb-2">Final year</span>
+                <h3 class="h5 card-title">This portfolio website</h3>
+                <p class="card-text">A one-page site built with Bootstrap 5 and my own JavaScript.</p>
+                <p class="small text-body-secondary">HTML, CSS, JavaScript, Bootstrap 5</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="This portfolio website"
+                        data-year="Final year, Data Visualisation"
+                        data-description="I designed the layout around the usability heuristics and Gestalt principles from my Data Visualisation module. The project filter and search you are using now are my own JavaScript."
+                        data-tools="HTML, CSS, JavaScript, Bootstrap 5">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Machine learning project, start to finish -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="year3"
+               data-search="machine learning project, start to finish python pandas scikit-learn year 3 data preprocessing eda modelling evaluation">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-success align-self-start mb-2">Year 3</span>
+                <h3 class="h5 card-title">Machine learning project, start to finish</h3>
+                <p class="card-text">I picked a public dataset, defined a machine learning problem around it, then built and evaluated models.</p>
+                <p class="small text-body-secondary">Python, pandas, scikit-learn</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Machine learning project, start to finish"
+                        data-year="Year 3"
+                        data-description="In the first part I chose a publicly available dataset, defined a machine learning problem around it, then cleaned and explored the data (EDA). In the second part I trained models and evaluated them, following a standard machine learning workflow."
+                        data-tools="Python, pandas, scikit-learn">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Applegreen technology pitch -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="year3"
+               data-search="applegreen technology pitch research report writing powerpoint year 3 business it strategy teamwork presentation">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-success align-self-start mb-2">Year 3</span>
+                <h3 class="h5 card-title">Applegreen technology pitch</h3>
+                <p class="card-text">A team pitch to Applegreen proposing proactive IT monitoring across its fuel stations. I wrote the scalability section.</p>
+                <p class="small text-body-secondary">Research, report writing, PowerPoint</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Applegreen technology pitch"
+                        data-year="Year 3, team project"
+                        data-description="Applegreen asked student teams for a 10-minute pitch on one technology that would improve its operations. Our team proposed moving from fixing IT problems after they happen to spotting them early, and later predicting them, across its sites. I wrote the section on scalability and future-proofing. We delivered a report, slides and the pitch, with cost and savings estimates."
+                        data-tools="Research, report writing, PowerPoint">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cinema website -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="year2"
+               data-search="cinema website python django html css year 2 web development">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-warning align-self-start mb-2">Year 2</span>
+                <h3 class="h5 card-title">Cinema website</h3>
+                <p class="card-text">A cinema website built with Django for my Year 2 project module.</p>
+                <p class="small text-body-secondary">Python, Django, HTML, CSS</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Cinema website"
+                        data-year="Year 2, Project module"
+                        data-description="My Year 2 project was a cinema website built with Django, the Python web framework."
+                        data-tools="Python, Django, HTML, CSS">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal expense tracker -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="other"
+               data-search="personal expense tracker python sqlite flask other database web charts money">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Other</span>
+                <h3 class="h5 card-title">Personal expense tracker</h3>
+                <p class="card-text">A spending tracker in Python, first with SQLite and then as a Flask web app with charts.</p>
+                <p class="small text-body-secondary">Python, SQLite, Flask</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Personal expense tracker"
+                        data-year="Structured programming course"
+                        data-description="The first version ran in the terminal and saved expenses to an SQLite database. I then turned it into a Flask web app with charts that show where the money goes."
+                        data-tools="Python, SQLite, Flask">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weekly stock market report -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="other"
+               data-search="weekly stock market report python pandas yfinance other automation finance trading">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Other</span>
+                <h3 class="h5 card-title">Weekly stock market report</h3>
+                <p class="card-text">A script that downloads stock data and emails me a summary every week.</p>
+                <p class="small text-body-secondary">Python, pandas, yfinance</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="Weekly stock market report"
+                        data-year="Personal project"
+                        data-description="It pulls prices with the yfinance library, summarises them with pandas and sends the report through Outlook on a schedule, so it arrives without me running anything."
+                        data-tools="Python, pandas, yfinance">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- iPhone news monitor -->
+          <div class="col-md-6 col-lg-4 project-item"
+               data-category="other"
+               data-search="iphone news monitor python sentiment analysis excel other automation nlp news">
+            <div class="card h-100">
+              <div class="card-body d-flex flex-column">
+                <span class="badge text-bg-secondary align-self-start mb-2">Other</span>
+                <h3 class="h5 card-title">iPhone news monitor</h3>
+                <p class="card-text">Collects iPhone news, scores the sentiment of each story and writes the results to reports.</p>
+                <p class="small text-body-secondary">Python, sentiment analysis, Excel</p>
+                <button class="btn btn-outline-dark mt-auto align-self-start" type="button"
+                        data-bs-toggle="modal" data-bs-target="#projectModal"
+                        data-title="iPhone news monitor"
+                        data-year="Personal project"
+                        data-description="It gathers news stories about the iPhone, runs sentiment analysis on each one and saves the results to an Excel report with a short PowerPoint summary."
+                        data-tools="Python, sentiment analysis, Excel">
+                  View details
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Only shown by myScripts.js when nothing matches, with a button that resets everything
+             (Lab 2 challenge; help users recover from errors) -->
+        <div id="noResults" class="alert alert-secondary text-center d-none mt-3">
+          <p class="mb-2">No projects match your search.</p>
+          <button type="button" class="btn btn-dark btn-sm" id="resetFilters">Clear search and filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section id="experience" class="topics">
+      <div class="container">
+        <h2 class="mb-2">Work experience</h2>
+        <p class="text-body-secondary mb-4">Pick a role to see what I did there. Most recent first.</p>
+
+        <!-- Bootstrap Navs and Tabs (Lab 4 Classes), stacked as vertical pills so long company names fit on a phone.
+             Each button's data-bs-target matches a tab-pane id. Bootstrap does the switching, no JavaScript of mine -->
+        <div class="row g-4">
+
+          <!-- Left column: one button per job, most recent first -->
+          <div class="col-md-4">
+            <div class="nav flex-column nav-pills gap-2" id="jobTabs" role="tablist" aria-orientation="vertical">
+
+              <button class="nav-link active text-start" id="timberland-tab" type="button"
+                      data-bs-toggle="pill" data-bs-target="#timberland"
+                      role="tab" aria-controls="timberland" aria-selected="true">
+                <span class="d-block fw-semibold">Sales Consultant</span>
+                <span class="small">Timberland, 2025 to now</span>
+              </button>
+
+              <button class="nav-link text-start" id="cellusys-tab" type="button"
+                      data-bs-toggle="pill" data-bs-target="#cellusys"
+                      role="tab" aria-controls="cellusys" aria-selected="false">
+                <span class="d-block fw-semibold">System Administrator</span>
+                <span class="small">Cellusys, summer 2024</span>
+              </button>
+
+              <button class="nav-link text-start" id="meda-tab" type="button"
+                      data-bs-toggle="pill" data-bs-target="#meda"
+                      role="tab" aria-controls="meda" aria-selected="false">
+                <span class="d-block fw-semibold">Administrative Intern</span>
+                <span class="small">Middle East Development Association, 2022 to 2023</span>
+              </button>
+
+            </div>
+          </div>
+
+          <!-- Right column: details of the selected job. The border separates it from the page (figure and ground) -->
+          <div class="col-md-8">
+            <div class="tab-content border rounded-3 p-4" id="jobTabContent">
+
+              <!-- Timberland: shown first ("show active") -->
+              <div class="tab-pane fade show active" id="timberland" role="tabpanel" aria-labelledby="timberland-tab" tabindex="0">
+                <h3 class="h4 mb-1">Sales Consultant</h3>
+                <p class="mb-1">Timberland, Dublin</p>
+                <p class="small text-body-secondary">September 2025 to present</p>
+                <ul class="mb-0">
+                  <li>Serve customers on a busy shop floor and recommend products that suit what they need</li>
+                  <li>Regularly meet and beat my monthly sales targets</li>
+                  <li>Build relationships with customers so they come back</li>
+                </ul>
+              </div>
+
+              <!-- Cellusys -->
+              <div class="tab-pane fade" id="cellusys" role="tabpanel" aria-labelledby="cellusys-tab" tabindex="0">
+                <h3 class="h4 mb-1">System Administrator</h3>
+                <p class="mb-1">Cellusys, Dublin <span class="badge text-bg-info ms-1">Summer role</span></p>
+                <p class="small text-body-secondary">June 2024 to August 2024</p>
+                <ul class="mb-0">
+                  <li>Kept the company's servers running with 99.9% uptime</li>
+                  <li>Set up security protocols and managed user access</li>
+                  <li>Ran backups and helped plan disaster recovery</li>
+                </ul>
+              </div>
+
+              <!-- Middle East Development Association -->
+              <div class="tab-pane fade" id="meda" role="tabpanel" aria-labelledby="meda-tab" tabindex="0">
+                <h3 class="h4 mb-1">Administrative Intern</h3>
+                <p class="mb-1">Middle East Development Association, Palestine</p>
+                <p class="small text-body-secondary">January 2022 to January 2023</p>
+                <ul class="mb-0">
+                  <li>Organised the association's digital and paper files</li>
+                  <li>Worked with the team to make everyday processes simpler</li>
+                  <li>Made documents easier to store and find</li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS AND ACHIEVEMENTS -->
+    <section id="skills" class="topics">
+      <div class="container">
+        <h2 class="mb-2">Skills and achievements</h2>
+        <p class="text-body-secondary mb-4">Grouped by type. Everything here I've used in my modules, projects or jobs.</p>
+
+        <!-- Skills: one Bootstrap card per group, so related skills sit together (Gestalt proximity).
+             Each skill is a badge inside a list, so screen readers can say how many there are -->
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-code-slash text-primary me-2" aria-hidden="true"></i>Programming and web</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Python</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">SQL</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">HTML</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">CSS</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">JavaScript</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Bootstrap</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Django</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Flask</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-cpu text-primary me-2" aria-hidden="true"></i>AI and machine learning</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">scikit-learn</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Neural networks</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">CNNs</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">XGBoost</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">SHAP</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">NLTK</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Sentiment analysis</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-bar-chart-line text-primary me-2" aria-hidden="true"></i>Data</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">pandas</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Data analysis</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Tableau</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Big data</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Database design</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Statistics</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-hdd-network text-primary me-2" aria-hidden="true"></i>Systems, cloud and security</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Linux</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Server maintenance</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">AWS</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Azure</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Networking</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Information security</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Backups and recovery</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-tools text-primary me-2" aria-hidden="true"></i>Software and testing</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Jupyter</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Software testing</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Power Automate</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Excel</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">PowerPoint</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Microsoft Office</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100">
+              <div class="card-body">
+                <h3 class="h5 card-title"><i class="bi bi-people text-primary me-2" aria-hidden="true"></i>Working with people</h3>
+                <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Communication</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Customer service</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Leadership</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Teamwork</li>
+                  <li class="badge rounded-pill text-bg-light border skill-badge">Presenting</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Achievements: two Bootstrap list groups side by side (Lab 4 used a list group in Contact Us) -->
+        <h3 class="h4 mt-5 mb-3">Achievements and certifications</h3>
+        <div class="row g-4">
+
+          <!-- Left column: certifications and badges -->
+          <div class="col-lg-6">
+            <h4 class="h6 text-body-secondary">Certifications and badges</h4>
+            <ul class="list-group">
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-terminal fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Red Hat System Administration I (RH124)</p>
+                  <p class="small text-body-secondary mb-0">Red Hat, May 2026</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-cloud-check fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">AWS Academy Graduate: Cloud Foundations</p>
+                  <p class="small text-body-secondary mb-0">Amazon Web Services, May 2026</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-stars fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">AWS Cloud Quest: Generative AI Practitioner</p>
+                  <p class="small text-body-secondary mb-0">Amazon Web Services, April 2026</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-stars fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">AWS Academy Graduate: Generative AI Foundations</p>
+                  <p class="small text-body-secondary mb-0">Amazon Web Services, March 2026</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-router fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Introduction to IoT</p>
+                  <p class="small text-body-secondary mb-0">Cisco Networking Academy, 2026</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-briefcase fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Working in a Digital World: Professional Skills</p>
+                  <p class="small text-body-secondary mb-0">IBM SkillsBuild, 2026</p>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Bootstrap collapse: the five Microsoft Learn badges stay hidden until this button is clicked
+                 (progressive disclosure). styles.css flips the arrow while the list is open -->
+            <button class="btn btn-outline-dark btn-sm mt-3" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#microsoftBadges"
+                    aria-expanded="false" aria-controls="microsoftBadges">
+              Microsoft Learn badges (5) <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i>
+            </button>
+            <div class="collapse mt-3" id="microsoftBadges">
+              <ul class="list-group">
+                <li class="list-group-item d-flex gap-3 align-items-center">
+                  <i class="bi bi-microsoft text-primary" aria-hidden="true"></i>
+                  Configure Azure Virtual Network peering
+                </li>
+                <li class="list-group-item d-flex gap-3 align-items-center">
+                  <i class="bi bi-microsoft text-primary" aria-hidden="true"></i>
+                  Manage and control traffic flow in your Azure deployment with routes
+                </li>
+                <li class="list-group-item d-flex gap-3 align-items-center">
+                  <i class="bi bi-microsoft text-primary" aria-hidden="true"></i>
+                  Take your first steps with Power Automate for desktop
+                </li>
+                <li class="list-group-item d-flex gap-3 align-items-center">
+                  <i class="bi bi-microsoft text-primary" aria-hidden="true"></i>
+                  Web automation in Power Automate for desktop
+                </li>
+                <li class="list-group-item d-flex gap-3 align-items-center">
+                  <i class="bi bi-microsoft text-primary" aria-hidden="true"></i>
+                  Excel automation in Power Automate for desktop
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right column: leadership and community -->
+          <div class="col-lg-6">
+            <h4 class="h6 text-body-secondary">Leadership and community</h4>
+            <ul class="list-group">
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-award fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Albert Schweitzer Leadership for Life</p>
+                  <p class="small text-body-secondary mb-0">International Youth Leadership Conference, 2022</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-award fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Leadership Training</p>
+                  <p class="small text-body-secondary mb-0">Natuf Organization for Environment and Community Development, Gaza, run with the Consulate General of the United States in Jerusalem</p>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-start py-3">
+                <i class="bi bi-globe fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <p class="fw-semibold mb-0">Youth Exchange Program</p>
+                  <p class="small text-body-secondary mb-0">Paper Airplanes Association, online</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT  -->
+    <section id="contact" class="topics">
+      <div class="container">
+        <h2 class="mb-2">Contact me</h2>
+        <p class="text-body-secondary mb-4">Send a message with the form, or reach me directly.</p>
+
+        <!-- Two columns (Lab 3 step 2): the form, then other ways to reach me. They stack on a phone -->
+        <div class="row g-4">
+
+          <!-- Left column: the form -->
+          <div class="col-lg-7">
+            <div class="border rounded-3 p-4">
+              <h3 class="h4">Send me a message</h3>
+
+              <!-- Every field is required, so one sentence says so instead of a * on each label
+                   (UI Design Patterns: required field marker) -->
+              <p class="text-body-secondary">All fields are required.</p>
+
+              <!-- novalidate turns off the browser's pop-up messages. myScripts.js checks the form, and Bootstrap shows
+                   the red invalid-feedback text under each wrong field (Lab 3). required, type="email" and
+                   minlength are the rules the browser checks (error prevention) -->
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="fullName">Full name</label>
+                    <input class="form-control" id="fullName" name="fullName"
+                           type="text" minlength="2" autocomplete="name" required>
+                    <div class="invalid-feedback">Enter your name (at least 2 characters).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" id="email" name="email"
+                           type="email" autocomplete="email" required>
+                    <div class="invalid-feedback">Enter an email address like name@example.com.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="subject">What is it about?</label>
+                    <select class="form-select" id="subject" name="subject" required>
+                      <option value="" selected disabled>Choose one</option>
+                      <option>A job or internship</option>
+                      <option>A question about a project</option>
+                      <option>Something else</option>
+                    </select>
+                    <div class="invalid-feedback">Choose what your message is about.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label class="form-label" for="message">Message</label>
+                    <textarea class="form-control" id="message" name="message"
+                              rows="5" minlength="10" required></textarea>
+                    <div class="invalid-feedback">Write a message of at least 10 characters.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="consent" name="consent" required>
+                      <label class="form-check-label" for="consent">
+                        I'm happy for Ameer to use my details to reply to this message.
+                      </label>
+                      <div class="invalid-feedback">Tick this box so I can reply to you.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary btn-lg">Send message</button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Success message: hidden until the form is valid. myScripts.js fills in the name and
+                   builds the "Open my email app" link (Lab 3 step 5). role="status" makes screen readers read it out -->
+              <div id="formSuccess" class="alert alert-success d-none mt-4" role="status" tabindex="-1">
+                <p class="fw-semibold mb-1">Thanks, <span id="successName"></span>! Your message is ready.</p>
+                <p class="mb-3">
+                  This site can't send emails by itself, so the last step happens in your own email app.
+                  Your message is already filled in there.
+                </p>
+                <a id="mailLink" class="btn btn-success" href="#">
+                  <i class="bi bi-envelope me-2" aria-hidden="true"></i>Open my email app
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: other ways to reach me, a list group with icons (Lab 3 uses <aside>, Lab 4 the list group).
+               aria-hidden="true" on the icons tells screen readers to skip them, because the text says the same -->
+          <aside class="col-lg-5">
+            <h3 class="h5">Other ways to reach me</h3>
+            <ul class="list-group">
+              <li class="list-group-item d-flex gap-3 align-items-center py-3">
+                <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <span class="d-block small text-body-secondary">Email</span>
+                  <a href="mailto:ameerhassouna0@gmail.com">ameerhassouna0@gmail.com</a>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-center py-3">
+                <i class="bi bi-linkedin fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <span class="d-block small text-body-secondary">LinkedIn</span>
+                  <a href="https://www.linkedin.com/in/ameer-hassouna/" target="_blank" rel="noopener">linkedin.com/in/ameer-hassouna</a>
+                </div>
+              </li>
+              <li class="list-group-item d-flex gap-3 align-items-center py-3">
+                <i class="bi bi-geo-alt fs-4 text-primary" aria-hidden="true"></i>
+                <div>
+                  <span class="d-block small text-body-secondary">Location</span>
+                  Dublin, Ireland
+                </div>
+              </li>
+            </ul>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES AND INTERESTS -->
+    <section id="hobbies" class="topics">
+      <div class="container">
+        <h2 class="mb-2">Hobbies and interests</h2>
+        <p class="text-body-secondary mb-4">What I do outside college and work.</p>
+
+        <div class="row g-4">
+
+          <!-- Main hobby: a bigger, dark card so it stands out from the others (Gestalt focal point) -->
+          <div class="col-lg-6">
+            <div class="card h-100 text-bg-dark">
+              <div class="card-body p-4">
+                <i class="bi bi-heart-pulse display-5" aria-hidden="true"></i>
+                <h3 class="h4 card-title mt-3">The gym</h3>
+                <p class="card-text">
+                  The gym is my main hobby and a fixed part of my week. It keeps me disciplined, and it's
+                  where I clear my head after college and work.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other interests: smaller cards that share one style (Gestalt similarity) -->
+          <div class="col-lg-6">
+            <div class="d-flex flex-column gap-4">
+
+              <div class="card">
+                <div class="card-body d-flex gap-3">
+                  <i class="bi bi-trophy fs-3 text-primary" aria-hidden="true"></i>
+                  <div>
+                    <h3 class="h6 card-title mb-1">Football and Fantasy Premier League</h3>
+                    <p class="card-text small mb-0">
+                      I follow the Premier League and play Fantasy Premier League. Picking a team every
+                      gameweek is a small data problem: form, fixtures and price.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-body d-flex gap-3">
+                  <i class="bi bi-graph-up-arrow fs-3 text-primary" aria-hidden="true"></i>
+                  <div>
+                    <h3 class="h6 card-title mb-1">Trading and the markets</h3>
+                    <p class="card-text small mb-0">
+                      I'm learning to trade, starting with technical indicators and risk management. It's why
+                      I wrote a script that emails me a stock market summary every week.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Light footer with the same background as the hero, so the page starts and ends the same way.
+       The colours are set in styles.css under .site-footer. "Back to top" goes to the hero (#home) -->
+  <footer class="site-footer py-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <p class="site-footer-name mb-1">Ameer Hassouna</p>
+        <p class="small mb-0">&copy; 2026. Built with Bootstrap 5.</p>
+      </div>
+      <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0">
+        <li><a href="mailto:ameerhassouna0@gmail.com">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/ameer-hassouna/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="#home">Back to top <i class="bi bi-arrow-up" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!--  CONTACT MODAL -->
+  <!-- The brief asks for a button that opens a modal with my contact details.
+       The "Contact me" button in the hero opens it. Bootstrap opens and closes it, so it needs no JavaScript.
+       It closes with the X, the Close button, Esc, or a click outside it (user control and freedom) -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h4" id="contactModalTitle">Contact Ameer</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>I'm looking for internships and graduate roles in AI, machine learning and data. Email is the quickest way to reach me.</p>
+          <ul class="list-group">
+            <li class="list-group-item d-flex gap-3 align-items-center py-3">
+              <i class="bi bi-envelope fs-4 text-primary" aria-hidden="true"></i>
+              <div>
+                <span class="d-block small text-body-secondary">Email</span>
+                <a href="mailto:ameerhassouna0@gmail.com">ameerhassouna0@gmail.com</a>
+              </div>
+            </li>
+            <li class="list-group-item d-flex gap-3 align-items-center py-3">
+              <i class="bi bi-linkedin fs-4 text-primary" aria-hidden="true"></i>
+              <div>
+                <span class="d-block small text-body-secondary">LinkedIn</span>
+                <a href="https://www.linkedin.com/in/ameer-hassouna/" target="_blank" rel="noopener">linkedin.com/in/ameer-hassouna</a>
+              </div>
+            </li>
+            <li class="list-group-item d-flex gap-3 align-items-center py-3">
+              <i class="bi bi-geo-alt fs-4 text-primary" aria-hidden="true"></i>
+              <div>
+                <span class="d-block small text-body-secondary">Location</span>
+                Dublin, Ireland
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+          <a class="btn btn-primary" href="mailto:ameerhassouna0@gmail.com">
+            <i class="bi bi-envelope me-2" aria-hidden="true"></i>Email me
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--  PROJECT DETAILS MODAL  -->
+  <!-- One modal for every project (Lab 2 step 4). Bootstrap opens and closes it.
+       myScripts.js fills it with the details of the project whose button was clicked -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <p class="small text-body-secondary mb-1" id="projectModalYear"></p>
+            <h2 class="modal-title h4" id="projectModalTitle"></h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="projectModalDescription"></p>
+          <h3 class="h6">Tools I used</h3>
+          <p class="mb-0" id="projectModalTools"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
